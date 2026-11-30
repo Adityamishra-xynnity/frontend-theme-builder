@@ -336,8 +336,12 @@ export const assetLibraryService = {
 
     // Fallback: fetch a sample batch from backend to get categories
     const batch = await this.getAssetsByType(type, { page: 0, size: 100 });
-    const unique = Array.from(
-      new Set(batch.data.map((r) => r.category).filter(Boolean))
+    const unique: string[] = Array.from(
+      new Set(
+        batch.data
+          .map((r: AssetLibraryRecord) => r.category)
+          .filter((c): c is string => Boolean(c))
+      )
     );
     setCached(cacheKey, unique);
     return unique;
